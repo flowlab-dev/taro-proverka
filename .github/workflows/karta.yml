@@ -1,0 +1,17 @@
+name: karta
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  karta:
+    runs-on: macos-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm init -y >/dev/null && npm i playwright@1.66.1 && npx playwright install webkit
+      - run: node karta.mjs
+        env:
+          SITE: ${{ secrets.SITE }}
