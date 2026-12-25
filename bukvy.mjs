@@ -27,9 +27,9 @@ const odin = async (imya, v) => {
     const klass = await pg.evaluate(() => ['shp', 'cri', 'tel'].filter((c) => document.documentElement.classList.contains(c)).join('+') || 'нет');
     await q.tap(); await pg.waitForTimeout(900);
     const h0 = await q.evaluate((e) => e.offsetHeight);
-    await pg.evaluate(() => { const b = document.getElementById('bgx'), z = window.__z = []; window.__nx = 1; const k = () => { const r = b.getBoundingClientRect(); z.push([r.top, r.left, r.width]); if (window.__nx) requestAnimationFrame(k); }; k(); });
+    await pg.evaluate(() => { const b = document.getElementById('bgx'), z = window.__z = []; window.__nx = 1; const zam = window.__zam = () => { const r = b.getBoundingClientRect(); z.push([r.top, r.left, r.width]); }, k = () => { zam(); if (window.__nx) requestAnimationFrame(k); }; k(); });
     await pg.keyboard.type(TEXT, { delay: 25 }); await pg.waitForTimeout(400);
-    const razmah = () => pg.evaluate(() => { const z = window.__z.splice(0); return { d: Math.max(...[0, 1, 2].map((i) => { const a = z.map((x) => x[i]); return Math.max(...a) - Math.min(...a); })), n: z.length }; });
+    const razmah = () => pg.evaluate(() => { window.__zam(); const z = window.__z.splice(0); window.__zam(); return { d: Math.max(...[0, 1, 2].map((i) => { const a = z.map((x) => x[i]); return Math.max(...a) - Math.min(...a); })), n: z.length }; });
     const fon = await razmah(), n = await pg.evaluate(() => ({ ...window.__n })), h1 = await q.evaluate((e) => e.offsetHeight);
     await pg.evaluate(() => { document.getElementById('bgx').style.marginTop = '6px'; }); await pg.waitForTimeout(250); const kontrol = await razmah(); await pg.evaluate(() => { document.getElementById('bgx').style.marginTop = ''; window.__nx = 0; });
     const razm = await q.evaluate((e) => { const s = getComputedStyle(e); return s.webkitBackdropFilter || s.backdropFilter || 'none'; });

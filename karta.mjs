@@ -23,8 +23,8 @@ for (const [imya, hvost] of Object.entries(VIDY)) for (const mesto of ['верх
     const r = await pg.evaluate(async (mesto) => {
       const zhdi = (ms) => new Promise((r) => setTimeout(r, ms)), $ = (i) => document.getElementById(i), H = () => document.documentElement.scrollHeight - innerHeight;
       scrollTo(0, mesto === 'верх' ? 0 : mesto === 'низ' ? H() : H() / 2); await zhdi(900);
-      let z = []; const kadr = () => { const b = $('bgx').getBoundingClientRect(); z.push([b.top, b.left, b.width, b.height, scrollY]); if (z) requestAnimationFrame(kadr); }; kadr();
-      const razmah = (i) => { const a = z.map((x) => x[i]); return +(Math.max(...a) - Math.min(...a)).toFixed(3); }, itog = () => { const o = { kadrov: z.length, verh: razmah(0), levo: razmah(1), shir: razmah(2), vys: razmah(3), prokrutka: razmah(4) }; z = []; return o; };
+      let z = []; const zam = () => { const b = $('bgx').getBoundingClientRect(); z.push([b.top, b.left, b.width, b.height, scrollY]); }, kadr = () => { zam(); requestAnimationFrame(kadr); }; kadr();
+      const razmah = (i) => { const a = z.map((x) => x[i]); return +(Math.max(...a) - Math.min(...a)).toFixed(3); }, itog = () => { zam(); const o = { kadrov: z.length, verh: razmah(0), levo: razmah(1), shir: razmah(2), vys: razmah(3), prokrutka: razmah(4) }; z = []; zam(); return o; };
       await zhdi(1000); const do_ = itog(), bylo = $('dvN').hidden, n0 = $('qnext').getBoundingClientRect().top, h0 = H();
       window.__pusk(); await zhdi(1500); const kart = itog(), stalo = $('dvN').hidden, n1 = $('qnext').getBoundingClientRect().top, h1 = H();
       const t = $('fk'), s = t.style.cssText; t.style.cssText = s + ';position:relative;top:6px;margin-top:6px'; const b = $('bgx').style.cssText; $('bgx').style.cssText = b + ';margin-top:6px'; await zhdi(300); const kontrol = itog(); t.style.cssText = s; $('bgx').style.cssText = b;
