@@ -5,7 +5,7 @@ permissions:
 jobs:
   android:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -32,7 +32,7 @@ jobs:
           done
           echo 'телефон не загрузился'; tail -n 25 "$RUNNER_TEMP/emu.log"; exit 1
       - name: zamer
-        timeout-minutes: 12
+        timeout-minutes: 18
         run: node android.mjs
         env:
           SITE: ${{ secrets.SITE }}
